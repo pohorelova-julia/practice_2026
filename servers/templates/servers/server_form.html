@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Форма сервера{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редагувати сервер{% else %}Додати сервер{% endif %}</h1>
+
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Зберегти</button>
+    <a class="btn btn-secondary" href="{% url 'server_list' %}">Назад</a>
+</form>
+{% endblock %}

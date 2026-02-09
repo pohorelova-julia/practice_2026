@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Список серверів{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Список серверів</h2>
+<div class="row">
+    {% for server in servers %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ server.name }}</h5>
+                <p class="card-text">IP: {{ server.ip_address }}</p>
+                <p class="card-text">Статус: {{ server.status }}</p>
+                <a href="{% url 'server_update' server.id %}" class="btn btn-sm btn-warning">Редагувати</a>
+                <a href="{% url 'server_delete' server.id %}" class="btn btn-sm btn-danger">Видалити</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p>Немає серверів.</p>
+    {% endfor %}
+</div>
+<a href="{% url 'server_create' %}" class="btn btn-success">Додати сервер</a>
+{% endblock %}

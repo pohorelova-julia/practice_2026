@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Вхід{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5">
+    <h2>Вхід до системи</h2>
+    <p>Для доступу до панелі керування увійдіть як адміністратор.</p>
+    <a href="{% url 'login' %}" class="btn btn-danger btn-lg"> Увійти</a>
+</div>
+{% endblock %}

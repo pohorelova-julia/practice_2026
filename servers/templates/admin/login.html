@@ -1,0 +1,11 @@
+{% extends "admin/login.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+    <div class="card p-4" style="width: 350px;">
+        <h3 class="text-center mb-3">Вхід у Server Dashboard</h3>
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary w-100">Увійти</button>
+    </div>
+</div>
+{% endblock %}
